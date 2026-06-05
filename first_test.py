@@ -57,3 +57,59 @@ with sync_playwright() as p:
         )
 
     browser.close()
+
+I already have a working self-healing Selenium/Robot Framework implementation. DO NOT rewrite the framework from scratch.
+
+Your task is to review and improve the existing healing code while preserving all current functionality.
+
+Current healing flow:
+
+* Try original locator
+* Load stored metadata
+* Container-based scan using ancestor/container IDs
+* Full DOM scan
+* Iframe-aware scan
+* Similarity scoring using id, name, class, text, placeholder, aria-label, tag, title, type, ancestorId, and ancestorPath
+* Select best candidate above threshold
+* Generate healed locator
+* Update metadata JSON
+* Execute action through resilience layer (wait, popup handling, scroll, JS fallback)
+
+Requirements:
+
+1. Keep all existing logic intact.
+2. Do not remove any current functionality.
+3. Improve healing accuracy and stability.
+4. Reduce false positives.
+5. Add support for enterprise-scale applications.
+6. Make only incremental improvements to the current code.
+
+Analyze the existing code and implement improvements for:
+
+* Dynamic ID handling
+* Better similarity scoring
+* Confidence-based healing
+* Candidate ranking optimization
+* Duplicate element resolution
+* Stale element recovery
+* Nested iframe support
+* Shadow DOM support
+* Dynamic React/Angular re-renders
+* Loading overlay detection
+* Session timeout detection
+* Improved metadata storage
+* Healing history tracking
+* Retry and recovery strategies
+* Performance optimization for large DOMs
+* Better logging and debugging information
+
+For every change:
+
+* Explain the issue in the current implementation.
+* Show the exact code modifications required.
+* Provide updated functions instead of pseudocode.
+* Maintain backward compatibility.
+* Minimize changes to the existing architecture.
+* Preserve all public interfaces and existing test cases.
+
+Prioritize practical improvements that can be directly merged into the current codebase without requiring a complete redesign.
